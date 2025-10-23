@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block titulo %}Clientes | Melodías{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h2>Clientes Registrados</h2>
+    <a href="{% url 'app_reservaciones:crear_clientes' %}" class="btn btn-primary">+ Agregar Cliente</a>
+</div>
+
+<ul class="artist-grid">
+    {% for r in cliente %}
+    <li class="artist-card">
+        <a href="{% url 'app_reservaciones:detalle_clientes' r.id %}">  <!-- Corregido URL -->
+            {% if r.foto_cliente %}  <!-- Corregido nombre del campo -->
+                <img src="{{ r.foto_cliente.url }}" alt="{{ r.nombre_cliente }}" class="artist-img">
+            {% else %}
+                <div class="artist-placeholder">👤</div>  <!-- Cambiado emoji -->
+            {% endif %}
+            <h3>{{ r.nombre_cliente }}</h3>
+            <p class="artist-nationality">Teléfono: {{ r.telefono }}</p>
+            <p class="artist-nationality">Email: {{ r.email }}</p>
+            <p class="artist-nationality">Registro: {{ r.fecha_registro }}</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-artists">No hay clientes registrados.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ clientes.nombre_cliente }} | Melodías{% endblock %}
+
+{% block contenido %}
+<article class="artist-detail">
+    <div class="artist-banner">
+        {% if clientes.foto_cliente %}  <!-- Corregido nombre del campo -->
+            <img src="{{ clientes.foto_cliente.url }}" alt="Foto de {{ clientes.nombre_cliente }}" class="detail-photo">
+        {% else %}
+            <div class="detail-placeholder">👤</div>  <!-- Cambiado emoji -->
+        {% endif %}
+        <div class="artist-info">
+            <h2>{{ clientes.nombre_cliente }}</h2>
+            <p>Teléfono: {{ clientes.telefono }}</p>
+            <p>Email: {{ clientes.email }}</p>
+            <p>Fecha de Registro: {{ clientes.fecha_registro }}</p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_reservaciones:editar_clientes' clientes.id %}" class="btn btn-secondary">✏️ Editar</a>
+        <a href="{% url 'app_reservaciones:borrar_clientes' clientes.id %}" class="btn btn-danger">🗑️ Borrar</a>
+    </div>
+
+    <section class="songs-section">
+        <h2>Reservaciones de {{ clientes.nombre_cliente }}</h2>
+        {% if clientes.reservaciones.all %}
+        <ul class="song-list">
+            {% for reserva in clientes.reservaciones.all %}
+            <li class="song-item">
+                <p><strong>Fecha:</strong> {{ reserva.fecha_reserva }}</p>
+                <p><strong>Hora:</strong> {{ reserva.hora_reserva }}</p>
+                <p><strong>Personas:</strong> {{ reserva.num_personas }}</p>
+                <p><strong>Teléfono:</strong> {{ reserva.telefono }}</p>
+            </li>  <!-- Agregada etiqueta li de cierre -->
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">Este cliente no tiene reservaciones registradas.</p>  <!-- Corregido texto -->
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

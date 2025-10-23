@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Sistema de Reservaciones{% endblock %}</title>  <!-- Cambiado título -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="wrapper">
+        <header class="main-header">
+            <h1><a href="{% url 'app_reservaciones:listar_clientes' %}">🏨 Sistema de Reservaciones</a></h1>  <!-- Cambiado título y emoji -->
+            <nav class="main-nav">
+                <a href="{% url 'app_reservaciones:listar_clientes' %}">📋 Clientes</a>  <!-- Cambiado texto -->
+                <a href="{% url 'app_reservaciones:crear_clientes' %}">➕ Nuevo</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            {% block contenido %}{% endblock %}
+        </main>
+
+        <footer class="main-footer">
+            <p>© 2025 Sistema de Reservaciones - Aplicación educativa de Django</p>  <!-- Cambiado texto -->
+        </footer>
+    </div>
+</body>
+</html>
